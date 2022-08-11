@@ -11,5 +11,5 @@ The goal of the project is to try to make Linux IIO devices easier to use on a v
 
 Feedback is appreciated (in order of preference):
   * [github trackers](https://github.com/analogdevicesinc/libiio/issues)
-  * [Analog Devices' forums](https://github.com/analogdevicesinc/libiio/issues)
+  * [Analog Devices' forums](https://ez.analog.com/linux-software-drivers/)
   * [The IIO mailing list](http://vger.kernel.org/vger-lists.html#linux-iio)

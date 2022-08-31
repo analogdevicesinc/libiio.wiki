@@ -276,7 +276,7 @@ to start the streaming process, either before or after enqueueing the first
 blocks.
 
 - `iio_block_dequeue` is a blocking operation, unless the `nonblock` parameter
-is set to false; in which case `-EBUSY` will be returned if the block is not
+is set to true; in which case `-EBUSY` will be returned if the block is not
 yet ready to be dequeued.
 
 - All blocks are in the "dequeued" state after creation. To refill samples from

@@ -288,6 +288,10 @@ after dequeued, will contain the samples received from the hardware.
 want, the blocks will be filled by the hardware in the order at which they were
 enqueued.
 
+Trying to enqueue an already enqueued block or dequeue an already dequeued
+block is an invalid operation, and will result in a `-EPERM` error being
+returned.
+
 ## Optional high-level data streaming API
 
 Additionally to the queue mechanism described above, a different, simpler API

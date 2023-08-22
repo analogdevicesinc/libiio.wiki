@@ -1,14 +1,14 @@
-# Libiio 0.24 to 1.x API update guide
+# Libiio 0.25 to 1.x API update guide
 
-The new Libiio 1.x breaks the ABI from the v0.24 version. This means that a
-program compiled against libiio v0.24 will not run against Libiio 1.x.
+The new Libiio 1.x breaks the ABI from the v0.25 version. This means that a
+program compiled against libiio v0.25 will not run against Libiio 1.x.
 
 This is because the new library introduced new functions, removed some others,
 or changed the prototype of some functions. Therefore, to make an application
 compatible with Libiio 1.x, some changes are needed.
 
 This document aims to list all the changes that are needed for an application
-designed for Libiio 0.24 to compile and run against Libiio 1.x.
+designed for Libiio 0.25 to compile and run against Libiio 1.x.
 
 ## Headers
 
@@ -117,14 +117,14 @@ these two parameters.
 ## Context discovery
 
 The API provided by libiio to discover remote libiio contexts has changed
-completely. Two different yet similar APIs were provided in libiio v0.24
+completely. Two different yet similar APIs were provided in libiio v0.25
 (the one based on `iio_scan_context` and the one based on `iio_scan_block`)
 which was redundant and very confusing.
 
 In libiio 1.0, there is a single scan API based on the `iio_scan` object.
 
 The function `iio_scan` will create a scan context with the given backends. The
-backends string uses the same format as in v0.24, but use commas instead of
+backends string uses the same format as in v0.25, but use commas instead of
 colons as the delimiter.
 
 Using the newly created object, you can obtain the number of libiio contexts
@@ -138,7 +138,7 @@ Finally, you can use `iio_scan_destroy` to free the `iio_scan` object.
 
 The various IIO objects still have attributes. However, the API changed
 slightly.
-In Libiio v0.24, `iio_device_attr_read`, `iio_device_debug_attr_read`,
+In Libiio v0.25, `iio_device_attr_read`, `iio_device_debug_attr_read`,
 `iio_device_buffer_attr_read` and `iio_channel_attr_read` could be used to read
 raw bytes or a string into a buffer. This functionality is now provided by
 `iio_device_attr_read_raw`, `iio_device_debug_attr_read_raw`,
@@ -147,7 +147,7 @@ respectively.
 
 The old names are now generic (as in C11 _Generic) macros, which means that the
 `ptr` argument can point to different types: `bool`, `long long` and `double`.
-With that said, the specific functions of v0.24 to read these types are still
+With that said, the specific functions of v0.25 to read these types are still
 present in Libiio v1.0; the generic macro is only present for convenience, and
 is not mandatory, which means that it is still possible to use Libiio with
 C89 or C99 projects.
@@ -181,7 +181,7 @@ the device associated with the mask object.
 
 ## Buffers
 
-The `iio_buffer` object changed greatly since Libiio v0.24, and its API is now
+The `iio_buffer` object changed greatly since Libiio v0.25, and its API is now
 very different.
 
 Creating a buffer object still happens with `iio_device_create_buffer`,
@@ -199,14 +199,14 @@ function. The mask returned may contain more enabled channels than what was
 requested, and corresponds to the list of channels for which the buffer will
 deliver samples.
 
-- `iio_buffer_enable` starts the streaming process. With the Libiio v0.24 API,
+- `iio_buffer_enable` starts the streaming process. With the Libiio v0.25 API,
 this was automatically done internally during the first call to
 `iio_buffer_refill` or `iio_buffer_push`, but needs to be done manually now
 (unless you use the `iio_stream` API - keep reading).
 
 - `iio_buffer_disable` stops the streaming process.
 
-The big change since Libiio v0.24 is that the buffer object does not provide
+The big change since Libiio v0.25 is that the buffer object does not provide
 API functions related to data streaming, or functions to access the data.
 
 Therefore, these functions have been removed:
